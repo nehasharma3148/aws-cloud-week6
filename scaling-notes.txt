@@ -1,0 +1,28 @@
+AWS Cloud Engineering - Week 6
+
+Application Load Balancer: web-alb
+Target Group: web-tg
+Health Check Path: /
+Auto Scaling Group: web-asg
+
+Configuration:
+- Minimum Capacity: 2
+- Desired Capacity: 2
+- Maximum Capacity: 4
+
+Current Status:
+- Launch Template created successfully.
+- Auto Scaling Group created successfully.
+- Application Load Balancer created successfully.
+- Target Group created and attached to the ALB.
+- Two EC2 instances are running.
+- Health Check Status: Unhealthy (Request Timed Out).
+
+Issue:
+The Target Group health checks are failing because the Application Load Balancer is unable to receive a successful HTTP response from the EC2 instances.
+
+Next Steps:
+- Verify the web server (Apache/Nginx) is running.
+- Check Security Group rules for HTTP (Port 80).
+- Verify the Health Check path (/).
+- Confirm the web application is accessible on Port 80.
